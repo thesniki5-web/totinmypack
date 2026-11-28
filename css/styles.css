@@ -2024,7 +2024,8 @@ body.gear-page .gear-affiliate-disclosure {
   line-height: 1.5;
 }
 .blog-post {
-  padding-top: clamp(2rem, 6vh, 3.4rem);
+  /* Clear the absolutely positioned header (and the preview bar, when present). */
+  padding-top: calc(var(--header-h) + 1.25rem);
 }
 .blog-post .wrap {
   max-width: 42rem;

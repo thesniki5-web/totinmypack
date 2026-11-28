@@ -28,7 +28,7 @@ CHANNEL_META = (
 
 # Preview branches set this True so the built pages stay noindex, show a
 # banner, and omit GoatCounter. Production builds leave it False.
-PREVIEW = False
+PREVIEW = True
 PREVIEW_BANNER = (
     '<div class="draft-banner" role="status">'
     "<p><strong>Preview only.</strong> These changes are not on the live site yet.</p>"
@@ -1990,7 +1990,8 @@ def _blog_data() -> dict:
 
 def _blog_posts() -> list[dict]:
     posts = list(_blog_data().get("posts") or [])
-    posts.sort(key=lambda p: (p.get("date_published") or "", p.get("slug") or ""), reverse=True)
+    # Date descending, stable, so same-day posts keep their order in blog.json.
+    posts.sort(key=lambda p: (p.get("date_published") or ""), reverse=True)
     return posts
 
 
@@ -2034,16 +2035,21 @@ def page_new_england_series() -> str:
 </html>'''
 
 
+def _blog_em(escaped: str) -> str:
+    """Turn *italic* into <em> on already-escaped text."""
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
+
+
 def _blog_inline(text: str) -> str:
     """Escape text and render markdown links [label](url) without changing either."""
     pattern = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
     parts: list[str] = []
     pos = 0
     for m in pattern.finditer(text):
-        parts.append(esc(text[pos : m.start()]))
+        parts.append(_blog_em(esc(text[pos : m.start()])))
         label, url = m.group(1), m.group(2)
         href = esc(url)
-        label_html = esc(label)
+        label_html = _blog_em(esc(label))
         if url.startswith("https://totinmypack.com/") or url.startswith("http://totinmypack.com/"):
             parts.append(f'<a href="{href}">{label_html}</a>')
         else:
@@ -2054,8 +2060,13 @@ def _blog_inline(text: str) -> str:
                 f"{_goat_click_attrs(url)}>{label_html}</a>"
             )
         pos = m.end()
-    parts.append(esc(text[pos:]))
+    parts.append(_blog_em(esc(text[pos:])))
     return "".join(parts)
+
+
+def _is_markdown_ul(block: str) -> bool:
+    lines = [line for line in block.split("\n") if line.strip()]
+    return bool(lines) and all(line.lstrip().startswith("- ") for line in lines)
 
 
 def _blog_body_html(markdown: str) -> str:
@@ -2069,6 +2080,15 @@ def _blog_body_html(markdown: str) -> str:
         if block.startswith("## "):
             heading = block[3:].strip()
             chunks.append(f"<h2>{esc(heading)}</h2>")
+            first_p = False
+            continue
+        if _is_markdown_ul(block):
+            items = []
+            for line in block.split("\n"):
+                if not line.strip():
+                    continue
+                items.append(f"<li>{_blog_inline(line.lstrip()[2:].strip())}</li>")
+            chunks.append("<ul>" + "".join(items) + "</ul>")
             first_p = False
             continue
         cls = ' class="lead"' if first_p else ""
