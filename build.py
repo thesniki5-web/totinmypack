@@ -1545,27 +1545,11 @@ def _restaurant_card(r: dict, index: int, prefix: str, *, link_kind: str = "rest
     actions_html = (
         f'<p class="restaurant-card-actions">{"".join(actions)}</p>' if actions else ""
     )
-    sources = [s for s in (r.get("sources") or []) if s]
-    if sources:
-        items = "".join(
-            f"<li>{_external_link(s, _source_label(s), f'Source for {name}: {_source_label(s)}', kind=f'{link_kind}-source', name=name)}</li>"
-            for s in sources
-        )
-        sources_html = (
-            f'<details class="restaurant-sources">'
-            f'<summary aria-label="Sources for {esc(name)}">Sources</summary>'
-            f'<ul>{items}</ul>'
-            f"</details>"
-        )
-    else:
-        sources_html = ""
+    # "Listed as" notes and Sources dropdowns are omitted from the public
+    # cards (Teddy, Nov 28). listed_as and sources stay in the JSON data.
+    sources_html = ""
+    listed_html = ""
     place_html = f'<p class="restaurant-place">{esc(place)}</p>' if place else ""
-    listed = (r.get("listed_as") or "").strip()
-    listed_html = (
-        f'<p class="restaurant-listed">Listed as: {esc(listed)}</p>'
-        if _names_differ(listed, name)
-        else ""
-    )
     loc_note = (r.get("location_note") or "").strip()
     loc_html = f'<p class="restaurant-location-note">{esc(loc_note)}</p>' if loc_note else ""
     photo = (r.get("photo") or "").strip()
