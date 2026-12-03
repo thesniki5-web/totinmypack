@@ -2,7 +2,7 @@ import copy
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,6 +16,8 @@ class ReleaseTests(unittest.TestCase):
         self.manifest = releases.load_manifest()
         self.episode = copy.deepcopy(self.manifest["episodes"][0])
         self.episode["video_id"] = "TESTvideo01"
+        # Keep time-boundary fixtures independent of the live release schedule.
+        self.episode["publish_at"] = "2026-11-28T18:00:10-06:00"
         self.article = json.loads(releases.COPY_PATH.read_text())[0]
         self.videos = []
         self.site = {"latest_film_ids": [], "short_teaser_ids": [], "dest_cards": []}
@@ -44,7 +46,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(self.blog["posts"])
 
     def test_cannot_publish_before_exact_timestamp(self):
-        self.assertFalse(self.apply(datetime(2026, 11, 28, 23, 59, 59, tzinfo=timezone.utc)))
+        self.assertFalse(self.apply(self.due - timedelta(seconds=1)))
         self.assertEqual(self.videos, [])
         self.assertEqual(self.state["published"], {})
 
