@@ -8,14 +8,14 @@
     "ZKI-PbPRraw"
   ],
   "latest_film_ids": [
+    "ISKsQfGN1Hc",
     "QWMI7iZEz1I",
     "DHxZueP0Z04",
     "IsS0M0oikks",
     "AWAJOYe12cU",
     "VktGvxzG4sU",
     "EgpjjRVXfWs",
-    "_JLdOGsAiLU",
-    "V7cVxfXdDqQ"
+    "_JLdOGsAiLU"
   ],
   "short_teaser_ids": [
     "-ibB4Z-a5tQ",
@@ -70,6 +70,11 @@
       "slug": "berlin",
       "name": "Berlin",
       "img": "VeKh55kDqeg"
+    },
+    {
+      "slug": "new-england",
+      "name": "New England",
+      "img": "ISKsQfGN1Hc"
     }
   ]
 }
