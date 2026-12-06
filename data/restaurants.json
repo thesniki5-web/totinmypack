@@ -1782,6 +1782,30 @@
       "photo_height": 442
     },
     {
+      "id": "cyclone-anaya-s-tex-mex-kitchen-houston",
+      "name": "Cyclone Anaya's Tex-Mex Kitchen",
+      "listed_as": "Cyclone Anaya's Tex-Mex Kitchen",
+      "city": "Houston",
+      "region": "Texas",
+      "country": "United States",
+      "lat": 29.7188921,
+      "lng": -95.4150484,
+      "cuisine": "Tex-Mex",
+      "address": "5214 Morningside Drive, Houston, TX 77005",
+      "website": "https://www.cycloneanaya.com/",
+      "status": "open",
+      "last_checked": "2026-12-05",
+      "teddy_note": "Teddy and Asia loved it. Teddy called it amazing.",
+      "visited": "Saturday, December 5, 2026",
+      "video_id": "",
+      "start_seconds": null,
+      "location_note": "Rice Village location. Several locations in Houston. Open Mon–Thu 11 AM–10 PM, Fri 11 AM–11 PM, Sat 10 AM–11 PM, Sun 10 AM–9 PM.",
+      "sources": [
+        "https://www.cycloneanaya.com/",
+        "https://www.openstreetmap.org/way/556439902"
+      ]
+    },
+    {
       "id": "cavalli-pizzeria-napoletana-mckinney",
       "name": "Cavalli Pizzeria Napoletana",
       "listed_as": "Cavalli Pizza",
