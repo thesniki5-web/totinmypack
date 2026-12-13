@@ -2095,3 +2095,62 @@ body.gear-page .gear-affiliate-disclosure {
   .site-nav > ul { gap: 0.15rem 0.9rem; }
   .nav-cta { margin-left: 0.25rem; }
 }
+
+
+/* Nine-item header: keep one row and an unwrapped logo on smaller desktops */
+@media (min-width: 1025px) and (max-width: 1399px) {
+  .logo-text { white-space: nowrap; }
+  .site-nav { gap: 0.15rem 0.9rem; }
+  .site-nav > ul { gap: 0.15rem clamp(0.6rem, 1.6vw - 0.45rem, 1.1rem); }
+  .site-nav > ul > li > a, .site-nav .nav-label { font-size: clamp(0.76rem, 0.37vw + 0.52rem, 0.86rem); letter-spacing: 0.02em; }
+  .nav-cta { margin-left: 0; padding: 0.4rem 0.7rem; font-size: 0.74rem; letter-spacing: 0.03em; }
+}
+@media (min-width: 1025px) and (max-width: 1099px) {
+  .header-inner { gap: 0.5rem; }
+  .site-nav { gap: 0.15rem 0.6rem; }
+}
+
+/* Texas Song Towns */
+.song-counts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; list-style: none; margin: 1rem 0 0; padding: 0; color: var(--text-dim); }
+.song-counts strong { color: var(--gold-soft); font-family: var(--serif); font-size: 1.5rem; margin-right: 0.3rem; }
+.song-video-note { margin: 0.6rem 0 0; color: var(--text-dim); font-style: italic; }
+.song-confirm { margin: 0 0 2.2rem; padding: 1.2rem 1.4rem; border: 2px dashed var(--gold); border-radius: var(--radius); background: rgba(212, 179, 122, 0.07); }
+.song-confirm h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+.song-confirm h2 span { font-size: 0.85rem; color: var(--text-mute); font-family: var(--sans); font-weight: 400; }
+.song-confirm p { margin: 0 0 0.6rem; color: var(--text-dim); }
+.song-confirm ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.song-confirm li { color: var(--text-dim); }
+.song-confirm li a { font-weight: 600; }
+.song-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; list-style: none; margin: 0 0 1rem; padding: 0; color: var(--text-dim); font-size: 0.92rem; }
+.song-legend li { display: flex; align-items: center; gap: 0.45rem; }
+.song-dot { width: 0.95rem; height: 0.95rem; border-radius: 50%; display: inline-block; border: 2px solid #fff; }
+.song-dot.is-in-video, .song-marker.is-in-video .trip-marker-num { background: #b8862f; }
+.song-dot.is-visited, .song-marker.is-visited .trip-marker-num { background: #2f6f8f; }
+.song-dot.is-not-visited, .song-marker.is-not-visited .trip-marker-num { background: #fff; color: #333; border-color: #555; border-style: dashed; }
+.song-marker .trip-marker-num { color: #fff; }
+.leaflet-popup-content .song-popup p { margin: 0 0 0.35rem; }
+.song-popup a { display: block; margin-top: 0.15rem; }
+.song-popup-name { font-weight: 700; }
+.song-verse { margin: 0 0 2.4rem; }
+.song-verse h3 { font-size: 1.4rem; margin: 0 0 1rem; }
+.song-verse h3 span { font-size: 0.9rem; color: var(--text-mute); font-family: var(--sans); font-weight: 400; margin-left: 0.4rem; }
+.song-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.song-card { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); overflow: hidden; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.song-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg-elev); }
+.song-card-nophoto { display: flex; align-items: center; justify-content: center; color: var(--text-mute); font-size: 0.9rem; border-bottom: 1px solid var(--line); }
+.song-card-body { padding: 0.9rem 1rem 1.05rem; }
+.song-card h4 { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+.song-card-num { display: inline-block; min-width: 1.7rem; color: var(--gold); font-family: var(--sans); font-size: 0.85rem; }
+.song-card-county { margin: 0.15rem 0 0.5rem; color: var(--text-mute); font-size: 0.88rem; }
+.song-status { display: inline-block; margin: 0 0 0.55rem; padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.song-status.is-in-video { background: rgba(184, 134, 47, 0.2); color: #ecc98a; }
+.song-status.is-visited { background: rgba(47, 111, 143, 0.28); color: #b9dcee; }
+.song-status.is-not-visited { border: 1px dashed var(--text-mute); color: var(--text-dim); }
+.song-popup .song-status.is-in-video { color: #6b4a12; }
+.song-popup .song-status.is-visited { color: #1d4a60; }
+.song-popup .song-status.is-not-visited { color: #444; }
+.song-card-fact { margin: 0 0 0.45rem; color: var(--text-dim); font-size: 0.93rem; line-height: 1.5; }
+.song-card-source { display: block; margin-top: 0.25rem; color: var(--text-mute); font-size: 0.8rem; }
+.song-card-note { margin: 0.4rem 0 0; color: var(--gold-soft); font-size: 0.92rem; }
+.song-card-nopin { margin: 0.4rem 0 0; color: var(--text-mute); font-size: 0.82rem; }
+
