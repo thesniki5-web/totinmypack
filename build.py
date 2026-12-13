@@ -2284,6 +2284,11 @@ def page_texas_song_towns() -> str:
     total = len(towns)
     visited = sum(1 for t in towns if t["status"] != "not-visited")
     in_video = sum(1 for t in towns if t["status"] == "in-video")
+    togo_html = f"<li><strong>{total - visited}</strong> to go</li>" if total - visited else ""
+    not_visited_key = (
+        f'<li><span class="song-dot is-not-visited"></span>Not visited yet · {total - visited}</li>'
+        if total - visited else ""
+    )
     sections = []
     for verse in sorted({t["verse"] for t in towns}):
         group = [t for t in towns if t["verse"] == verse]
@@ -2316,7 +2321,7 @@ def page_texas_song_towns() -> str:
     title = "Texas Song Towns — Totin My Pack"
     desc = (
         f"All {total} towns named in Brian Burns’s “I’ve Been Everywhere (In Texas),” "
-        f"on one map, with a short fact about each. We have visited {visited} of them."
+        f"on one map, with a short fact about each. We have visited {visited} of {total}."
     )
     return f"""{head(title, desc, "/texas-song-towns.html", "logo", prefix, og_logo=True, preconnect_yt=False)}
 <body>
@@ -2331,8 +2336,8 @@ def page_texas_song_towns() -> str:
       <p class="lede">Every town named in the song, on one map, with a short fact about each.</p>
       <ul class="song-counts" aria-label="Progress">
         <li><strong>{total}</strong> towns</li>
-        <li><strong>{visited}</strong> visited</li>
-        <li><strong>{total - visited}</strong> to go</li>
+        <li><strong>{visited} of {total}</strong> visited</li>
+        {togo_html}
       </ul>
       <p class="song-video-note">Our video of the song is coming soon.</p>
       <div class="hero-actions"><a class="btn btn-gold" href="#song-map">View the map</a></div>
@@ -2351,8 +2356,7 @@ def page_texas_song_towns() -> str:
       <ul class="song-legend" aria-label="Map key">
         <li><span class="song-dot is-in-video"></span>In the video (coming soon) · {in_video}</li>
         <li><span class="song-dot is-visited"></span>Visited, coming to the video · {visited - in_video}</li>
-        <li><span class="song-dot is-not-visited"></span>Not visited yet · {total - visited}</li>
-      </ul>
+        {not_visited_key}{"\n" if not_visited_key else ""}      </ul>
       <div class="trip-map-frame">
         <div id="song-map" class="trip-map" role="region" aria-label="Map of the Texas song towns"><p class="trip-map-placeholder">The map loads when you scroll to it. The towns are listed below.</p></div>
       </div>
