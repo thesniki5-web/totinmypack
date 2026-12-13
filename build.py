@@ -2253,7 +2253,7 @@ def _song_town_card(t: dict, prefix: str) -> str:
             f'alt="{esc(t["name"])} sign selfie (placeholder still from the video)" loading="lazy" decoding="async">'
         )
     else:
-        label = "Photo coming soon" if status != "not-visited" else "Not visited yet"
+        label = "Photo coming soon"
         photo = f'<div class="song-card-photo song-card-nophoto" aria-hidden="true"><span>{label}</span></div>'
     county = t.get("county")
     county_html = f'<p class="song-card-county">{esc(county)} County</p>' if county else ""
@@ -2284,10 +2284,21 @@ def page_texas_song_towns() -> str:
     total = len(towns)
     visited = sum(1 for t in towns if t["status"] != "not-visited")
     in_video = sum(1 for t in towns if t["status"] == "in-video")
-    togo_html = f"<li><strong>{total - visited}</strong> to go</li>" if total - visited else ""
+    later = visited - in_video
+    legend_later = (
+        f'<li><span class="song-dot is-visited"></span>Visited, coming to the video · {later}</li>'
+        if later else ""
+    )
     not_visited_key = (
         f'<li><span class="song-dot is-not-visited"></span>Not visited yet · {total - visited}</li>'
         if total - visited else ""
+    )
+    desc_tail = (
+        f"All {total} are in the video." if in_video == total
+        else f"We have visited {visited} of {total}."
+    )
+    visited_count = (
+        f"<li><strong>{visited} of {total}</strong> visited</li>" if visited != in_video else ""
     )
     sections = []
     for verse in sorted({t["verse"] for t in towns}):
@@ -2321,7 +2332,7 @@ def page_texas_song_towns() -> str:
     title = "Texas Song Towns — Totin My Pack"
     desc = (
         f"All {total} towns named in Brian Burns’s “I’ve Been Everywhere (In Texas),” "
-        f"on one map, with a short fact about each. We have visited {visited} of {total}."
+        f"on one map, with a short fact about each. {desc_tail}"
     )
     return f"""{head(title, desc, "/texas-song-towns.html", "logo", prefix, og_logo=True, preconnect_yt=False)}
 <body>
@@ -2336,8 +2347,8 @@ def page_texas_song_towns() -> str:
       <p class="lede">Every town named in the song, on one map, with a short fact about each.</p>
       <ul class="song-counts" aria-label="Progress">
         <li><strong>{total}</strong> towns</li>
-        <li><strong>{visited} of {total}</strong> visited</li>
-        {togo_html}
+        <li><strong>{in_video} of {total}</strong> in the video</li>
+        {visited_count}
       </ul>
       <p class="song-video-note">Our video of the song is coming soon.</p>
       <div class="hero-actions"><a class="btn btn-gold" href="#song-map">View the map</a></div>
@@ -2355,8 +2366,8 @@ def page_texas_song_towns() -> str:
       </div>
       <ul class="song-legend" aria-label="Map key">
         <li><span class="song-dot is-in-video"></span>In the video (coming soon) · {in_video}</li>
-        <li><span class="song-dot is-visited"></span>Visited, coming to the video · {visited - in_video}</li>
-        {not_visited_key}{"\n" if not_visited_key else ""}      </ul>
+        {legend_later}
+        {not_visited_key}      </ul>
       <div class="trip-map-frame">
         <div id="song-map" class="trip-map" role="region" aria-label="Map of the Texas song towns"><p class="trip-map-placeholder">The map loads when you scroll to it. The towns are listed below.</p></div>
       </div>
