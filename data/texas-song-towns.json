@@ -136,9 +136,9 @@
    "name": "Santa Rosa",
    "county": "Cameron",
    "status": "in-video",
-   "lat": 26.25666667,
-   "lng": -97.82666667,
-   "coord_source": "Wikipedia: Santa Rosa, Texas (GNIS coordinates)",
+   "lat": 26.248225,
+   "lng": -97.81745278,
+   "coord_source": "GPS from Teddy’s Santa Rosa sign photo IMG_7379.HEIC (Mar 2, 2023)",
    "confirm": "Pinned at Santa Rosa, Cameron County. Your sign says “Home of the Mighty Warriors.”",
    "photo": "assets/song-towns/santa-rosa.webp",
    "photo_note": "Placeholder still from the video",
@@ -194,12 +194,13 @@
    "lng": -94.795,
    "coord_source": "Wikipedia: Galveston, Texas (GNIS coordinates)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/galveston.webp",
+   "photo_note": "Teddy’s original photo at the Greetings from Galveston mural",
    "fact": "Galveston sits on a barrier island with a natural harbor, once the best port between New Orleans and Veracruz, and its bay was named for Bernardo de Gálvez.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/galveston-tx",
-   "note": "Teddy and Asia took a photo at the Galveston Island State Park sign on January 13, 2025."
+   "note": "Teddy and Asia took a photo at the Galveston Island State Park sign on January 13, 2025.",
+   "photo_alt": "Teddy at the Greetings from Galveston mural"
   },
   {
    "number": 12,
@@ -368,11 +369,11 @@
    "verse": 1,
    "id": "post-oak",
    "name": "Post Oak",
-   "county": null,
+   "county": "Jack",
    "status": "in-video",
-   "lat": null,
-   "lng": null,
-   "coord_source": "",
+   "lat": 33.45731667,
+   "lng": -98.14220556,
+   "coord_source": "GPS from Teddy’s Post Oak photo IMG_7863.JPG (May 24, 2025), Postoak, Jack County",
    "confirm": "No pin yet. Several Texas places are named Post Oak, and your sign is a plain name sign. Which one was it?",
    "photo": "assets/song-towns/post-oak.webp",
    "photo_note": "Placeholder still from the video",
@@ -680,12 +681,13 @@
    "lng": -96.01805556,
    "coord_source": "Wikipedia: Telephone, Texas (GNIS coordinates)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/telephone.webp",
+   "photo_note": "Still from the published video at the Telephone sign",
    "fact": "Telephone got its name because the only phone in the area was in Pete Hindman's store, after postal officials rejected his other name suggestions.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/telephone-tx",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy and Asia at the Telephone sign"
   },
   {
    "number": 39,
@@ -766,16 +768,17 @@
    "name": "Round Lake",
    "county": "Gonzales",
    "status": "in-video",
-   "lat": 29.3222,
-   "lng": -97.6194,
-   "coord_source": "Round Lake Cemetery, Gonzales County (Find a Grave), from Teddy’s Dec 8 trip plan",
+   "lat": 29.32211389,
+   "lng": -97.61998611,
+   "coord_source": "GPS from Teddy’s Round Lake Cemetery photo (Dec 11, 2026)",
    "confirm": "Texas has no town named Round Lake today. Pinned at Round Lake Cemetery in Gonzales County, your Dec 8 trip pick. An older plan used the Round Lake marker at San Patricio. Which one did you photograph?",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/round-lake.webp",
+   "photo_note": "Teddy’s original photo at the Round Lake Cemetery gate",
    "fact": "",
    "fact_source": "",
    "fact_url": "",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at the Round Lake Cemetery gate"
   },
   {
    "number": 44,
@@ -1202,12 +1205,13 @@
    "lng": -94.63826,
    "coord_source": "Teddy’s notes: Hwy 69, about 6 miles southeast of Lufkin (Homer, also called Angelina)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/angelina.webp",
+   "photo_note": "Teddy’s original photo at the Homer town-site marker, the place also called Angelina",
    "fact": "Homer, also known as Angelina, was renamed Angelina when it became county seat in 1858, but townspeople kept using the old name and it officially reverted in 1862.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/homer-tx",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at the Homer town-site marker, the place also called Angelina"
   },
   {
    "number": 68,
@@ -1394,18 +1398,19 @@
    "verse": 4,
    "id": "rock-creek",
    "name": "Rock Creek",
-   "county": "Parker",
+   "county": "McLennan",
    "status": "in-video",
-   "lat": 32.90708,
-   "lng": -98.04867,
-   "coord_source": "Rock Creek Cemetery, Parker County, from Teddy’s trip notes",
+   "lat": 31.67083611,
+   "lng": -97.24458333,
+   "coord_source": "GPS from Teddy’s Rock Creek Church photo (Dec 12, 2026), Rock Creek Road, McLennan County",
    "confirm": "Pinned at Rock Creek Cemetery, Parker County, from your trip notes. Other Texas places are named Rock Creek too, such as one in McLennan County.",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/rock-creek.webp",
+   "photo_note": "Teddy’s original photo at Rock Creek Church",
    "fact": "Rock Creek was once a busy coal-mining town in northwestern Parker County; settlement there began in the late 1870s.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/rock-creek-tx-parker-county",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at Rock Creek Church"
   },
   {
    "number": 79,
@@ -1562,12 +1567,13 @@
    "lng": -94.96583333,
    "coord_source": "Wikipedia: Baytown, Texas (GNIS coordinates)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/baytown.webp",
+   "photo_note": "Teddy’s original photo at the Baytown letters",
    "fact": "Baytown is a heavily industrial city that grew from a settlement called Bay Town, on land granted in 1824 to William Scott of Austin's Old Three Hundred.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/baytown-tx",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at the Baytown letters"
   },
   {
    "number": 88,
@@ -1580,12 +1586,13 @@
    "lng": -95.96,
    "coord_source": "Wikipedia: Bay City, Texas (GNIS coordinates)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/bay-city.webp",
+   "photo_note": "Teddy’s original photo at the Welcome to Bay City mural",
    "fact": "Bay City is named for its location on Bay Prairie and was established in 1894 by Colorado mining millionaire David Swickheimer's town company.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/bay-city-tx",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at the Welcome to Bay City mural"
   },
   {
    "number": 89,
@@ -1634,12 +1641,13 @@
    "lng": -93.843,
    "coord_source": "Wikipedia: Bridge City, Texas (GNIS coordinates)",
    "confirm": "",
-   "photo": null,
-   "photo_note": "",
+   "photo": "assets/song-towns/bridge-city.webp",
+   "photo_note": "Teddy’s original photo at the Bridge City city limit sign",
    "fact": "Bridge City was first called Prairie View, then took its new name from a major highway bridge across the Neches River to Port Arthur.",
    "fact_source": "Handbook of Texas (TSHA)",
    "fact_url": "https://www.tshaonline.org/handbook/entries/bridge-city-tx",
-   "note": ""
+   "note": "",
+   "photo_alt": "Teddy at the Bridge City city limit sign"
   }
  ]
 }
