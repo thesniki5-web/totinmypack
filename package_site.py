@@ -15,7 +15,7 @@ def main() -> None:
         shutil.copy2(item, OUT / item.name)
     for name in (".nojekyll", "CNAME", "favicon.ico", "robots.txt", "sitemap.xml"):
         shutil.copy2(ROOT / name, OUT / name)
-    for name in ("assets", "css", "js", "blog", "destinations", "trips", "preview"):
+    for name in ("assets", "css", "js", "blog", "destinations", "trips", "preview", "ive-been-everywhere-texas"):
         if (ROOT / name).exists():
             shutil.copytree(ROOT / name, OUT / name)
     assert (OUT / "index.html").is_file()
