@@ -489,6 +489,7 @@ def nav(prefix: str, current: str) -> str:
       <ul>
         <li><a href="{prefix}videos.html"{cur("videos")}>Films</a></li>
         <li><a href="{prefix}trips/index.html"{cur("trips")}>Trips</a></li>
+        <li><a href="{prefix}texas-song-towns.html"{cur("songtowns")}>Texas Song Towns</a></li>
         <li><a href="{prefix}blog/"{cur("blog")}>Travel Blog</a></li>
         <li><a href="{prefix}destinations/index.html"{dest_cur}>Destinations</a></li>
         <li class="has-sub">
@@ -2239,6 +2240,165 @@ def page_blog_post(post: dict) -> str:
 </html>"""
 
 
+SONG_STATUS = {
+    "in-video": "In the video",
+    "visited": "Visited, coming to the video",
+    "not-visited": "Not visited yet",
+}
+
+
+def _song_data() -> dict:
+    return json.loads((ROOT / "data" / "texas-song-towns.json").read_text(encoding="utf-8"))
+
+
+def _song_town_card(t: dict, prefix: str) -> str:
+    status = t["status"]
+    if t.get("photo"):
+        photo = (
+            f'<img class="song-card-photo" src="{prefix}{esc(t["photo"])}" width="480" height="360" '
+            f'alt="{esc(t["name"])} sign selfie (placeholder still from the video)" loading="lazy" decoding="async">'
+        )
+    else:
+        label = "Photo coming soon"
+        photo = f'<div class="song-card-photo song-card-nophoto" aria-hidden="true"><span>{label}</span></div>'
+    county = t.get("county")
+    county_html = f'<p class="song-card-county">{esc(county)} County</p>' if county else ""
+    fact_html = ""
+    if t.get("fact"):
+        fact_html = (
+            f'<p class="song-card-fact">{esc(t["fact"])} '
+            f'<span class="song-card-source">Source: {_external_link(t["fact_url"], t["fact_source"], t["fact_source"] + " entry for " + t["name"])}</span></p>'
+        )
+    note_html = f'<p class="song-card-note">{esc(t["note"])}</p>' if t.get("note") else ""
+    pin_html = "" if t.get("lat") is not None else '<p class="song-card-nopin">No map pin yet.</p>'
+    return (
+        f'<article class="song-card" id="town-{esc(t["id"])}">'
+        f"{photo}"
+        '<div class="song-card-body">'
+        f'<h4><span class="song-card-num">{t["number"]}</span> {esc(t["name"])}</h4>'
+        f"{county_html}"
+        f'<p class="song-status is-{status}">{SONG_STATUS[status]}</p>'
+        f"{fact_html}{note_html}{pin_html}"
+        "</div></article>"
+    )
+
+
+def page_texas_song_towns() -> str:
+    prefix = ""
+    data = _song_data()
+    towns = data["towns"]
+    total = len(towns)
+    visited = sum(1 for t in towns if t["status"] != "not-visited")
+    in_video = sum(1 for t in towns if t["status"] == "in-video")
+    later = visited - in_video
+    legend_later = (
+        f'<li><span class="song-dot is-visited"></span>Visited, coming to the video · {later}</li>'
+        if later else ""
+    )
+    not_visited_key = (
+        f'<li><span class="song-dot is-not-visited"></span>Not visited yet · {total - visited}</li>'
+        if total - visited else ""
+    )
+    desc_tail = (
+        f"All {total} are in the video." if in_video == total
+        else f"We have visited {visited} of {total}."
+    )
+    visited_count = (
+        f"<li><strong>{visited} of {total}</strong> visited</li>" if visited != in_video else ""
+    )
+    sections = []
+    for verse in sorted({t["verse"] for t in towns}):
+        group = [t for t in towns if t["verse"] == verse]
+        cards = "".join(_song_town_card(t, prefix) for t in group)
+        sections.append(
+            f'<section class="song-verse" aria-labelledby="verse-{verse}">'
+            f'<h3 id="verse-{verse}">Verse {verse} <span>towns {group[0]["number"]}–{group[-1]["number"]}</span></h3>'
+            f'<div class="song-grid">{cards}</div></section>'
+        )
+    confirm_items = "".join(
+        f'<li><a href="#town-{esc(t["id"])}">{esc(t["name"])}</a>: {esc(t["confirm"])}</li>'
+        for t in towns if t.get("confirm")
+    )
+    confirm_html = (
+        '<aside class="song-confirm" aria-labelledby="confirm-heading">'
+        '<h2 id="confirm-heading">Pins to confirm</h2>'
+        "<p>These pins are a best guess from public sources, or have no pin yet. "
+        "Tell Wren the right spot and the pin will move. Other pins mark each town from "
+        "public map coordinates, not the exact spot of your sign.</p>"
+        f"<ul>{confirm_items}</ul></aside>"
+    ) if confirm_items else ""
+    payload = {
+        "towns": [
+            {k: t[k] for k in ("number", "id", "name", "status", "lat", "lng")}
+            for t in towns if t.get("lat") is not None
+        ]
+    }
+    map_json = json.dumps(payload, ensure_ascii=False)
+    extra_js = f'<script src="{prefix}js/song-map.js" defer></script>'
+    title = "Texas Song Towns — Totin My Pack"
+    desc = (
+        f"All {total} towns named in Brian Burns’s “I’ve Been Everywhere (In Texas),” "
+        f"on one map, with a short fact about each. {desc_tail}"
+    )
+    return f"""{head(title, desc, "/texas-song-towns.html", "logo", prefix, og_logo=True, preconnect_yt=False)}
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+{nav(prefix, "songtowns")}
+<main id="content">
+  <section class="page-hero song-hero" aria-label="Texas Song Towns">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker">Brian Burns, “I’ve Been Everywhere (In Texas)”</p>
+      <h1>Texas Song Towns</h1>
+      <p class="lede">Every town named in the song, on one map, with a short fact about each.</p>
+      <ul class="song-counts" aria-label="Progress">
+        <li><strong>{total}</strong> towns</li>
+        <li><strong>{in_video} of {total}</strong> in the video</li>
+        {visited_count}
+      </ul>
+      <p class="song-video-note">Watch the video: <a href="https://youtu.be/kbUwNjM1FIA" rel="noopener noreferrer"{_goat_click_attrs("https://youtu.be/kbUwNjM1FIA", title="Watch the video on YouTube")}>I&#x27;ve Been Everywhere (In Texas) on YouTube</a></p>
+      <div class="hero-actions"><a class="btn btn-gold" href="#song-map">View the map</a></div>
+    </div>
+  </section>
+  <section class="section song-map-section" aria-labelledby="map-heading">
+    <div class="wrap">
+      {confirm_html}
+      <div class="section-head">
+        <div class="section-intro">
+          <p class="kicker">The places</p>
+          <h2 id="map-heading">The map</h2>
+          <p>Each number is the town’s place in the song. Where pins overlap, tap one and the map zooms in until they separate.</p>
+        </div>
+      </div>
+      <ul class="song-legend" aria-label="Map key">
+        <li><span class="song-dot is-in-video"></span>In the video · {in_video}</li>
+        {legend_later}
+        {not_visited_key}      </ul>
+      <div class="trip-map-frame">
+        <div id="song-map" class="trip-map" role="region" aria-label="Map of the Texas song towns"><p class="trip-map-placeholder">The map loads when you scroll to it. The towns are listed below.</p></div>
+      </div>
+      <p class="map-attrib">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer"{_goat_click_attrs("https://www.openstreetmap.org/copyright")}>OpenStreetMap</a></p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="list-heading" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-intro">
+          <p class="kicker">In song order</p>
+          <h2 id="list-heading">The towns</h2>
+          <p>Facts come from the Handbook of Texas unless noted. Photos are stills from our video for now.</p>
+        </div>
+      </div>
+      {"".join(sections)}
+    </div>
+  </section>
+</main>
+{footer(prefix, extra_js)}
+<script type="application/json" id="song-map-data">{map_json}</script>
+</body>
+</html>"""
+
+
 TEXAS_SHARE_VIDEO = "kbUwNjM1FIA"
 TEXAS_SHARE_TITLE = "I've Been Everywhere (In Texas) | All 91 Towns in One Song | Living the Song"
 TEXAS_SHARE_DESC = "Asia and I visited all 91 towns in Brian Burns's song. Can you spot your hometown?"
@@ -2306,6 +2466,7 @@ def robots_and_sitemap() -> None:
         "/about.html",
         "/privacy.html",
         "/gear.html",
+        "/texas-song-towns.html",
         "/ive-been-everywhere-texas/",
         "/trips/",
         "/blog/",
@@ -2371,6 +2532,7 @@ def main() -> None:
     write(ROOT / "gear.html", page_gear())
     write(ROOT / "restaurants.html", page_restaurants())
     write(ROOT / "hotels.html", page_hotels())
+    write(ROOT / "texas-song-towns.html", page_texas_song_towns())
     write(ROOT / "ive-been-everywhere-texas" / "index.html", page_texas_share())
     write(ROOT / "404.html", page_404())
     shutil.copyfile(ROOT / "assets" / "favicon.ico", ROOT / "favicon.ico")
