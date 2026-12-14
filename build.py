@@ -28,7 +28,7 @@ CHANNEL_META = (
 
 # Preview branches set this True so the built pages stay noindex, show a
 # banner, and omit GoatCounter. Production builds leave it False.
-PREVIEW = True
+PREVIEW = False
 PREVIEW_BANNER = (
     '<div class="draft-banner" role="status">'
     "<p><strong>Preview only.</strong> These changes are not on the live site yet.</p>"
@@ -595,7 +595,7 @@ def _goat_script() -> str:
     )
 
 
-def head(title: str, description: str, path: str, og_id: str, prefix: str, extra: str = "", og_logo: bool = False, robots: str | None = None, preconnect_yt: bool = True, early_extra: str = "", og_type: str = "website") -> str:
+def head(title: str, description: str, path: str, og_id: str, prefix: str, extra: str = "", og_logo: bool = False, robots: str | None = None, preconnect_yt: bool = True, early_extra: str = "", og_type: str = "website", og_image_path: str | None = None, og_image_type: str | None = None) -> str:
     canon = SITE + path
     if og_logo or og_id == "logo":
         image = f"{SITE}/assets/og-image.jpg"
@@ -603,6 +603,12 @@ def head(title: str, description: str, path: str, og_id: str, prefix: str, extra
     else:
         image = thumb(og_id)
         og_w, og_h = 1280, 720
+    if og_image_path:
+        image = SITE + og_image_path
+        og_w, og_h = 1200, 630
+    og_image_type_tag = (
+        f'\n  <meta property="og:image:type" content="{esc(og_image_type)}">' if og_image_type else ""
+    )
     if PREVIEW:
         robots = robots or "noindex"
     robots_tag = (
@@ -626,7 +632,7 @@ def head(title: str, description: str, path: str, og_id: str, prefix: str, extra
   <meta property="og:url" content="{esc(canon)}">
   <meta property="og:image" content="{esc(image)}">
   <meta property="og:image:width" content="{og_w}">
-  <meta property="og:image:height" content="{og_h}">
+  <meta property="og:image:height" content="{og_h}">{og_image_type_tag}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
@@ -2235,7 +2241,7 @@ def page_blog_post(post: dict) -> str:
 
 
 SONG_STATUS = {
-    "in-video": "In the video (coming soon)",
+    "in-video": "In the video",
     "visited": "Visited, coming to the video",
     "not-visited": "Not visited yet",
 }
@@ -2315,12 +2321,12 @@ def page_texas_song_towns() -> str:
     )
     confirm_html = (
         '<aside class="song-confirm" aria-labelledby="confirm-heading">'
-        '<h2 id="confirm-heading">Pins to confirm <span>(preview only)</span></h2>'
+        '<h2 id="confirm-heading">Pins to confirm</h2>'
         "<p>These pins are a best guess from public sources, or have no pin yet. "
         "Tell Wren the right spot and the pin will move. Other pins mark each town from "
         "public map coordinates, not the exact spot of your sign.</p>"
         f"<ul>{confirm_items}</ul></aside>"
-    ) if PREVIEW and confirm_items else ""
+    ) if confirm_items else ""
     payload = {
         "towns": [
             {k: t[k] for k in ("number", "id", "name", "status", "lat", "lng")}
@@ -2350,7 +2356,7 @@ def page_texas_song_towns() -> str:
         <li><strong>{in_video} of {total}</strong> in the video</li>
         {visited_count}
       </ul>
-      <p class="song-video-note">Our video of the song is coming soon.</p>
+      <p class="song-video-note">Watch the video: <a href="https://youtu.be/kbUwNjM1FIA" rel="noopener noreferrer"{_goat_click_attrs("https://youtu.be/kbUwNjM1FIA", title="Watch the video on YouTube")}>I&#x27;ve Been Everywhere (In Texas) on YouTube</a></p>
       <div class="hero-actions"><a class="btn btn-gold" href="#song-map">View the map</a></div>
     </div>
   </section>
@@ -2365,7 +2371,7 @@ def page_texas_song_towns() -> str:
         </div>
       </div>
       <ul class="song-legend" aria-label="Map key">
-        <li><span class="song-dot is-in-video"></span>In the video (coming soon) · {in_video}</li>
+        <li><span class="song-dot is-in-video"></span>In the video · {in_video}</li>
         {legend_later}
         {not_visited_key}      </ul>
       <div class="trip-map-frame">
@@ -2393,6 +2399,60 @@ def page_texas_song_towns() -> str:
 </html>"""
 
 
+TEXAS_SHARE_VIDEO = "kbUwNjM1FIA"
+TEXAS_SHARE_TITLE = "I've Been Everywhere (In Texas) | All 91 Towns in One Song | Living the Song"
+TEXAS_SHARE_DESC = "Asia and I visited all 91 towns in Brian Burns's song. Can you spot your hometown?"
+
+
+def page_texas_share() -> str:
+    prefix = "../"
+    vid = TEXAS_SHARE_VIDEO
+    watch = f"https://youtu.be/{vid}"
+    title = TEXAS_SHARE_TITLE
+    desc = TEXAS_SHARE_DESC
+    head_html = head(
+        title,
+        desc,
+        "/ive-been-everywhere-texas/",
+        "logo",
+        prefix,
+        og_logo=True,
+        preconnect_yt=False,
+        og_type="video.other",
+        og_image_path="/assets/ibe-og-1200x630.jpg",
+        og_image_type="image/jpeg",
+    )
+    return f"""{head_html}
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+{nav(prefix, "")}
+<main id="content" class="share-page">
+  <section class="section" aria-labelledby="share-title">
+    <div class="wrap share-wrap">
+      <p class="kicker">Living the Song</p>
+      <h1 id="share-title">{esc(title)}</h1>
+      <p class="lede share-lede">{esc(desc)}</p>
+      <div class="share-actions">
+        <a class="btn btn-gold share-watch" href="{watch}" rel="noopener noreferrer"{_goat_click_attrs(watch, title="Watch on YouTube")}>&#9654;&nbsp; Watch on YouTube</a>
+      </div>
+      <div class="share-video" data-video-id="{vid}" data-video-title="{esc(title)}">
+        <button class="share-facade" type="button" aria-label="Play the video: {esc(title)}">
+          <picture>
+            <source srcset="{prefix}assets/ibe-og-1200x630.webp" type="image/webp">
+            <img src="{prefix}assets/ibe-og-1200x630.jpg" width="1200" height="630" alt="Thumbnail for {esc(title)}" fetchpriority="high" decoding="async">
+          </picture>
+          <span class="share-play" aria-hidden="true">&#9654;</span>
+        </button>
+        <noscript><p class="share-noscript"><a href="{watch}" rel="noopener noreferrer">Watch the video on YouTube</a></p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+{footer(prefix, f'<script src="{prefix}js/share-video.js" defer></script>')}
+</body>
+</html>"""
+
+
 def robots_and_sitemap() -> None:
 
 
@@ -2407,6 +2467,7 @@ def robots_and_sitemap() -> None:
         "/privacy.html",
         "/gear.html",
         "/texas-song-towns.html",
+        "/ive-been-everywhere-texas/",
         "/trips/",
         "/blog/",
     ] + [f"/trips/{slug}.html" for slug in _trip_slugs()] + [
@@ -2472,6 +2533,7 @@ def main() -> None:
     write(ROOT / "restaurants.html", page_restaurants())
     write(ROOT / "hotels.html", page_hotels())
     write(ROOT / "texas-song-towns.html", page_texas_song_towns())
+    write(ROOT / "ive-been-everywhere-texas" / "index.html", page_texas_share())
     write(ROOT / "404.html", page_404())
     shutil.copyfile(ROOT / "assets" / "favicon.ico", ROOT / "favicon.ico")
     write(ROOT / "trips" / "index.html", page_trips_index())

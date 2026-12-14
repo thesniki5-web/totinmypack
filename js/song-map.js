@@ -9,7 +9,7 @@
   var leafletIntegrityCss = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
   var leafletIntegrityJs = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
   var STATUS = {
-    "in-video": "In the video (coming soon)",
+    "in-video": "In the video",
     "visited": "Visited, coming to the video",
     "not-visited": "Not visited yet"
   };
