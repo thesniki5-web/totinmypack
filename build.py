@@ -28,7 +28,7 @@ CHANNEL_META = (
 
 # Preview branches set this True so the built pages stay noindex, show a
 # banner, and omit GoatCounter. Production builds leave it False.
-PREVIEW = False
+PREVIEW = True
 PREVIEW_BANNER = (
     '<div class="draft-banner" role="status">'
     "<p><strong>Preview only.</strong> These changes are not on the live site yet.</p>"
@@ -2256,7 +2256,7 @@ def _song_town_card(t: dict, prefix: str) -> str:
     if t.get("photo"):
         photo = (
             f'<img class="song-card-photo" src="{prefix}{esc(t["photo"])}" width="480" height="360" '
-            f'alt="{esc(t["name"])} sign selfie (placeholder still from the video)" loading="lazy" decoding="async">'
+            f'alt="{esc(t.get("photo_alt") or (t["name"] + " sign selfie (placeholder still from the video)"))}" loading="lazy" decoding="async">'
         )
     else:
         label = "Photo coming soon"
@@ -2315,18 +2315,7 @@ def page_texas_song_towns() -> str:
             f'<h3 id="verse-{verse}">Verse {verse} <span>towns {group[0]["number"]}–{group[-1]["number"]}</span></h3>'
             f'<div class="song-grid">{cards}</div></section>'
         )
-    confirm_items = "".join(
-        f'<li><a href="#town-{esc(t["id"])}">{esc(t["name"])}</a>: {esc(t["confirm"])}</li>'
-        for t in towns if t.get("confirm")
-    )
-    confirm_html = (
-        '<aside class="song-confirm" aria-labelledby="confirm-heading">'
-        '<h2 id="confirm-heading">Pins to confirm</h2>'
-        "<p>These pins are a best guess from public sources, or have no pin yet. "
-        "Tell Wren the right spot and the pin will move. Other pins mark each town from "
-        "public map coordinates, not the exact spot of your sign.</p>"
-        f"<ul>{confirm_items}</ul></aside>"
-    ) if confirm_items else ""
+    confirm_html = ""  # Teddy, Dec 14, 2026: the "Pins to confirm" box is removed
     payload = {
         "towns": [
             {k: t[k] for k in ("number", "id", "name", "status", "lat", "lng")}
