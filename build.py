@@ -28,7 +28,7 @@ CHANNEL_META = (
 
 # Preview branches set this True so the built pages stay noindex, show a
 # banner, and omit GoatCounter. Production builds leave it False.
-PREVIEW = False
+PREVIEW = True
 PREVIEW_BANNER = (
     '<div class="draft-banner" role="status">'
     "<p><strong>Preview only.</strong> These changes are not on the live site yet.</p>"
@@ -466,6 +466,16 @@ def _goat_click_attrs(
     )
 
 
+def home_href(prefix: str) -> str:
+    # Canonical directory URL for the homepage (never index.html).
+    return prefix if prefix else "./"
+
+
+def dir_href(prefix: str, folder: str) -> str:
+    # Canonical directory URL such as trips/ or destinations/.
+    return f"{prefix}{folder}/"
+
+
 def nav(prefix: str, current: str) -> str:
     def cur(name: str) -> str:
         return ' aria-current="page"' if current == name else ""
@@ -478,7 +488,7 @@ def nav(prefix: str, current: str) -> str:
     html = f"""
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="{prefix}index.html">
+    <a class="logo" href="{home_href(prefix)}">
       <img src="{prefix}assets/logo-128.webp" width="128" height="128" alt="">
       <span class="logo-text">Totin&nbsp;<span>My Pack</span></span>
     </a>
@@ -488,10 +498,10 @@ def nav(prefix: str, current: str) -> str:
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <ul>
         <li><a href="{prefix}videos.html"{cur("videos")}>Films</a></li>
-        <li><a href="{prefix}trips/index.html"{cur("trips")}>Trips</a></li>
+        <li><a href="{dir_href(prefix, "trips")}"{cur("trips")}>Trips</a></li>
         <li><a href="{prefix}texas-song-towns.html"{cur("songtowns")}>Texas Song Towns</a></li>
         <li><a href="{prefix}blog/"{cur("blog")}>Travel Blog</a></li>
-        <li><a href="{prefix}destinations/index.html"{dest_cur}>Destinations</a></li>
+        <li><a href="{dir_href(prefix, "destinations")}"{dest_cur}>Destinations</a></li>
         <li class="has-sub">
           <button class="nav-label" type="button" id="nav-food-stays-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-food-stays">Food &amp; Stays</button>
           <ul class="subnav" id="nav-food-stays" aria-labelledby="nav-food-stays-btn">
@@ -531,7 +541,7 @@ def footer(prefix: str, extra_js: str = "") -> str:
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
-      <a class="logo" href="{prefix}index.html">
+      <a class="logo" href="{home_href(prefix)}">
       <img src="{prefix}assets/logo-128.webp" width="128" height="128" alt="">
       <span class="logo-text">Totin&nbsp;<span>My Pack</span></span>
     </a>
@@ -542,9 +552,9 @@ def footer(prefix: str, extra_js: str = "") -> str:
       <p class="footer-nav-label">The site</p>
       <div class="footer-nav">
       <a href="{prefix}videos.html">Films</a>
-      <a href="{prefix}trips/index.html">Trips</a>
+      <a href="{dir_href(prefix, "trips")}">Trips</a>
       <a href="{prefix}blog/">Travel Blog</a>
-      <a href="{prefix}destinations/index.html">Destinations</a>
+      <a href="{dir_href(prefix, "destinations")}">Destinations</a>
       <a href="{prefix}restaurants.html">Restaurants</a>
       <a href="{prefix}hotels.html">Hotels</a>
       <a href="{prefix}shorts.html">Shorts</a>
@@ -595,7 +605,7 @@ def _goat_script() -> str:
     )
 
 
-def head(title: str, description: str, path: str, og_id: str, prefix: str, extra: str = "", og_logo: bool = False, robots: str | None = None, preconnect_yt: bool = True, early_extra: str = "", og_type: str = "website", og_image_path: str | None = None, og_image_type: str | None = None) -> str:
+def head(title: str, description: str, path: str, og_id: str, prefix: str, extra: str = "", og_logo: bool = False, robots: str | None = None, preconnect_yt: bool = True, early_extra: str = "", og_type: str = "website", og_image_path: str | None = None, og_image_type: str | None = None, canonical: bool = True) -> str:
     canon = SITE + path
     if og_logo or og_id == "logo":
         image = f"{SITE}/assets/og-image.jpg"
@@ -614,6 +624,9 @@ def head(title: str, description: str, path: str, og_id: str, prefix: str, extra
     robots_tag = (
         f'  <meta name="robots" content="{esc(robots)}">\n' if robots else ""
     )
+    canonical_tag = (
+        f'  <link rel="canonical" href="{esc(canon)}">\n' if canonical else ""
+    )
     yt_preconnect = (
         '<link rel="preconnect" href="https://i.ytimg.com">\n  ' if preconnect_yt else ""
     )
@@ -624,8 +637,7 @@ def head(title: str, description: str, path: str, og_id: str, prefix: str, extra
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-{robots_tag}  <link rel="canonical" href="{esc(canon)}">
-  <meta property="og:type" content="{esc(og_type)}">
+{robots_tag}{canonical_tag}  <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:site_name" content="Totin My Pack">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -650,6 +662,32 @@ def head(title: str, description: str, path: str, og_id: str, prefix: str, extra
 </head>"""
 
 
+# Homepage Start Here videos: uploadDate copied from each public YouTube watch page
+# (checked Dec 21, 2026); description is the opening line of that video's own description.
+HOME_VIDEO_META = {
+    "mC0ZWATfzvc": {
+        "uploadDate": "2022-11-07T19:00:29-08:00",
+        "description": "On this day, I drove to Bomarton, Texas with one goal — to explore the abandoned St. John’s Catholic Church.",
+    },
+    "ONbdk7yflpM": {
+        "uploadDate": "2022-10-17T03:59:58-07:00",
+        "description": "Explore Mount Itamos (Dragoudeli) in Sithonia, Halkidiki, Greece, on a hike to the ancient Itamos tree.",
+    },
+    "3cFk5Tf7nOg": {
+        "uploadDate": "2023-11-19T22:52:42-08:00",
+        "description": "Explore the Talimena National Scenic Byway in fall, with autumn foliage and mountain overlooks along the route between Talihina, Oklahoma, and Mena, Arkansas.",
+    },
+    "p9PXuj51NJs": {
+        "uploadDate": "2023-12-03T21:37:31-08:00",
+        "description": "Explore the Devils River in Texas through drone views of turquoise pools, limestone scenery, reeds, and flowing water.",
+    },
+    "ZKI-PbPRraw": {
+        "uploadDate": "2023-11-25T22:12:31-08:00",
+        "description": "Explore the cypress swamps of Caddo Lake in East Texas in this short travel film from fall 2023.",
+    },
+}
+
+
 def json_ld_home() -> str:
     items = []
     for i, vid in enumerate(START_IDS, 1):
@@ -664,6 +702,10 @@ def json_ld_home() -> str:
                 "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}",
             }
         )
+        meta = HOME_VIDEO_META.get(v["id"])
+        if meta:
+            items[-1]["description"] = meta["description"]
+            items[-1]["uploadDate"] = meta["uploadDate"]
     data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -758,7 +800,7 @@ def page_home() -> str:
           <h2 id="dest-heading">Destinations</h2>
           <p>From Halkidiki to Route 66, the films follow roads, parks, and historic places across Greece and the United States.</p>
         </div>
-        <a class="link-arrow" href="destinations/index.html">All destinations</a>
+        <a class="link-arrow" href="destinations/">All destinations</a>
       </div>
       <div class="region-grid">
         {''.join(dest_cards)}
@@ -2029,7 +2071,7 @@ def page_new_england_series() -> str:
 <main id="content">
   <article class="section blog-post">
     <div class="wrap">
-      <p class="blog-kicker"><a href="index.html">Trips</a></p>
+      <p class="blog-kicker"><a href="./">Trips</a></p>
       <h1>New England 2026</h1>
       <p class="blog-post-dates">November 6–14, 2026</p>
       <p class="lead">Follow our trip from the Maine coast through the White Mountains and Vermont, then back to the coast and Boston. Watch the films in day order below.</p>
@@ -2181,11 +2223,20 @@ def page_blog_index() -> str:
 </html>"""
 
 
+BLOG_SEO_TITLES = {
+    "virginia-2024-road-trip": "Virginia 2024 Road Trip: Coast, Roanoke, Walton's Mountain",
+    "new-england-late-fall-2026": "New England in Late Fall: Maine to Vermont — Totin My Pack",
+    "new-england-2026-day-03": "Day 3: Acadia, West Quoddy Head, Campobello — Totin My Pack",
+}
+
+
 def page_blog_post(post: dict) -> str:
     prefix = "../../"
     slug = post["slug"]
     path = f"/blog/{slug}/"
     title = (post.get("title") or "").strip()
+    # Shorter <title> tags where the full title runs past 60 characters (Argus L2).
+    page_title = BLOG_SEO_TITLES.get(slug) or f"{title} — Totin My Pack"
     desc = (post.get("meta_description") or "").strip()
     trip_dates = (post.get("trip_dates") or "").strip()
     published = (post.get("date_published") or "").strip()
@@ -2219,7 +2270,7 @@ def page_blog_post(post: dict) -> str:
     if post.get("music_credits"):
         credits = ('      <details class="music-credits"><summary>Music credits</summary>'
                    f'<pre>{esc(post["music_credits"])}</pre></details>\n')
-    return f"""{head(f"{title} — Totin My Pack", desc, path, vid or "logo", prefix, extra=extra, og_logo=not bool(vid), preconnect_yt=bool(vid), og_type="article")}
+    return f"""{head(page_title, desc, path, vid or "logo", prefix, extra=extra, og_logo=not bool(vid), preconnect_yt=bool(vid), og_type="article")}
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 {nav(prefix, "blog")}
@@ -2329,7 +2380,7 @@ def page_texas_song_towns() -> str:
         f"All {total} towns named in Brian Burns’s “I’ve Been Everywhere (In Texas),” "
         f"on one map, with a short fact about each. {desc_tail}"
     )
-    return f"""{head(title, desc, "/texas-song-towns.html", "logo", prefix, og_logo=True, preconnect_yt=False)}
+    return f"""{head(title, desc, "/texas-song-towns.html", "logo", prefix, og_logo=True, preconnect_yt=False, early_extra=_map_poster_hints(prefix, "texas-song-towns.webp"))}
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 {nav(prefix, "songtowns")}
@@ -2364,7 +2415,7 @@ def page_texas_song_towns() -> str:
         {legend_later}
         {not_visited_key}      </ul>
       <div class="trip-map-frame">
-        <div id="song-map" class="trip-map" role="region" aria-label="Map of the Texas song towns"><p class="trip-map-placeholder">The map loads when you scroll to it. The towns are listed below.</p></div>
+        {_map_mount("song-map", "Map of the Texas song towns", "texas-song-towns.webp", prefix)}
       </div>
       <p class="map-attrib">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer"{_goat_click_attrs("https://www.openstreetmap.org/copyright")}>OpenStreetMap</a></p>
     </div>
@@ -2398,9 +2449,10 @@ def page_texas_share() -> str:
     vid = TEXAS_SHARE_VIDEO
     watch = f"https://youtu.be/{vid}"
     title = TEXAS_SHARE_TITLE
+    page_title = "I've Been Everywhere (In Texas): All 91 Towns in One Song"
     desc = TEXAS_SHARE_DESC
     head_html = head(
-        title,
+        page_title,
         desc,
         "/ive-been-everywhere-texas/",
         "logo",
@@ -2484,7 +2536,7 @@ def robots_and_sitemap() -> None:
 def page_404() -> str:
     prefix = "/"
     desc = "This page could not be found on Totin My Pack."
-    return f"""{head("Page not found — Totin My Pack", desc, "/404.html", "logo", prefix, og_logo=True)}
+    return f"""{head("Page not found — Totin My Pack", desc, "/404.html", "logo", prefix, og_logo=True, robots="noindex, follow", canonical=False)}
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 {nav(prefix, "")}
@@ -2496,9 +2548,9 @@ def page_404() -> str:
       <h1>Page not found</h1>
       <p class="lede">That address is not a page on this site.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/index.html">Home</a>
+        <a class="btn btn-gold" href="/">Home</a>
         <a class="btn btn-ghost" href="/videos.html">Films</a>
-        <a class="btn btn-ghost" href="/trips/index.html">Trips</a>
+        <a class="btn btn-ghost" href="/trips/">Trips</a>
       </div>
     </div>
   </section>

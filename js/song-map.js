@@ -40,11 +40,13 @@
     });
   }
 
+  // Pins are at least 24px so they are easy to tap (Argus M1). Pins stay at
+  // their true spots; overlapping pins zoom in until they separate (no spiderfy).
   function markerSizeForZoom(z) {
-    if (z < 6) return 22;
-    if (z < 8) return 26;
-    if (z < 10) return 30;
-    return 34;
+    if (z < 6) return 24;
+    if (z < 8) return 28;
+    if (z < 10) return 32;
+    return 36;
   }
 
   function markerIcon(town, size) {
@@ -82,18 +84,59 @@
     started = true;
     var data;
     try { data = JSON.parse(dataEl.textContent); } catch (err) { return; }
-    mount.innerHTML = "";
+    // A static first-view poster is the LCP image. Keep it on screen until the
+    // live tiles are ready, then swap (same pattern as restaurants/hotels).
+    var hasPoster = !!mount.querySelector(".trip-map-poster");
+    if (!hasPoster) {
+      mount.innerHTML = "";
+    }
     var mapDiv = document.createElement("div");
     mapDiv.className = "trip-map-canvas";
+    if (hasPoster) mapDiv.style.opacity = "0";
     mount.appendChild(mapDiv);
+
+    var revealed = false;
+    function revealLive() {
+      if (revealed) return;
+      revealed = true;
+      mapDiv.style.opacity = "1";
+      mount.classList.add("is-live");
+      mount.classList.remove("has-poster");
+      mount.removeAttribute("tabindex");
+      mount.removeAttribute("aria-describedby");
+    }
 
     Promise.all([loadCss(leafletCss, leafletIntegrityCss), loadJs(leafletJs, leafletIntegrityJs)]).then(function () {
       var L = window.L;
       var map = L.map(mapDiv, { scrollWheelZoom: false, zoomSnap: 0.5 });
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
+
+      function revealWhenTilesReady() {
+        if (tiles.isLoading && tiles.isLoading()) {
+          tiles.once("load", function () {
+            map.invalidateSize({ animate: false });
+            revealLive();
+          });
+          // Don't leave the poster up forever if a tile stalls.
+          window.setTimeout(function () {
+            map.invalidateSize({ animate: false });
+            revealLive();
+          }, 4000);
+        } else {
+          map.invalidateSize({ animate: false });
+          revealLive();
+        }
+      }
+      if (!hasPoster) {
+        revealed = true;
+      } else if (window.requestAnimationFrame) {
+        requestAnimationFrame(revealWhenTilesReady);
+      } else {
+        setTimeout(revealWhenTilesReady, 0);
+      }
 
       var markers = {};
       var towns = data.towns.filter(function (t) { return t.lat != null && t.lng != null; });
@@ -158,11 +201,48 @@
       updateSizes();
       window.__songMap = { map: map, markers: markers };
     }).catch(function () {
-      mount.innerHTML = '<p class="trip-map-fallback">The map could not be loaded. The towns are listed below.</p>';
+      if (mapDiv.parentNode) mapDiv.parentNode.removeChild(mapDiv);
+      // Keep the static first-view if Leaflet fails to load.
+      if (!mount.querySelector(".trip-map-poster")) {
+        mount.innerHTML = '<p class="trip-map-fallback">The map could not be loaded. The towns are listed below.</p>';
+      }
     });
   }
 
-  if ("IntersectionObserver" in window) {
+  // With the poster in place, the live map (Leaflet + OSM tiles) waits for a
+  // tap/click or keyboard activation on the map, or the visitor's first scroll,
+  // so tiles never compete with the first paint. Without a poster, load on view.
+  if (mount.querySelector(".trip-map-poster")) {
+    mount.setAttribute("tabindex", "0");
+    var hint = document.createElement("p");
+    hint.className = "trip-map-placeholder";
+    hint.id = "song-map-hint";
+    hint.textContent = "Tap the map to open the interactive map.";
+    mount.appendChild(hint);
+    mount.setAttribute("aria-describedby", "song-map-hint");
+
+    var start = function () {
+      window.removeEventListener("scroll", onScroll);
+      init();
+    };
+    var onScroll = function () {
+      if (window.scrollY > 0) start();
+    };
+    mount.addEventListener("click", function (ev) {
+      // The attribution link on the poster stays a normal link.
+      if (ev.target.closest && ev.target.closest("a")) return;
+      start();
+    });
+    mount.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        start();
+      }
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // A link straight to the map or a town should still open the live map.
+    if (location.hash && location.hash !== "#content") start();
+  } else if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { io.disconnect(); init(); }
