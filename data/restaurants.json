@@ -909,7 +909,12 @@
         "https://cafebrazil.com/locations/",
         "https://www.openstreetmap.org/relation/6571629"
       ],
-      "location_note": "Several locations in Dallas."
+      "location_note": "Several locations in Dallas.",
+      "photo": "places/cafe-brazil-dallas.webp",
+      "photo_domain": "Wikimedia Commons",
+      "photo_credit_url": "https://commons.wikimedia.org/wiki/File:Deep_Ellum_-_Elm_Street_-_Cafe_Brazil_etc.jpg",
+      "photo_width": 800,
+      "photo_height": 531
     },
     {
       "id": "ephesus-mediterranean-grill-dallas",
@@ -1110,7 +1115,11 @@
         "https://princiitalia.com/dallas",
         "https://www.openstreetmap.org/relation/6571629"
       ],
-      "location_note": "Several locations in Dallas."
+      "location_note": "Several locations in Dallas.",
+      "photo": "places/princi-italia-dallas.webp",
+      "photo_domain": "princiitalia.com",
+      "photo_width": 800,
+      "photo_height": 446
     },
     {
       "id": "nate-s-seafood-steakhouse-addison",
@@ -1557,7 +1566,11 @@
         "https://www.visitfrisco.com/restaurants/great-wall-super-buffet/117",
         "https://www.yelp.com/biz/great-wall-super-buffet-frisco",
         "https://www.openstreetmap.org/?mlat=33.1013835&mlon=-96.8044662"
-      ]
+      ],
+      "photo": "places/great-wall-super-buffet-frisco.webp",
+      "photo_domain": "visitfrisco.com",
+      "photo_width": 800,
+      "photo_height": 295
     },
     {
       "id": "the-cornerstone-cafe-gainesville",
@@ -1722,7 +1735,11 @@
         "https://www.bluegoosecantina.com/locations/",
         "https://www.openstreetmap.org/relation/114452"
       ],
-      "location_note": "Several locations in Grapevine."
+      "location_note": "Several locations in Grapevine.",
+      "photo": "places/blue-goose-cantina-grapevine.webp",
+      "photo_domain": "bluegoosecantina.com",
+      "photo_width": 587,
+      "photo_height": 388
     },
     {
       "id": "dino-s-steak-and-claw-house-grapevine",
@@ -1803,7 +1820,11 @@
       "sources": [
         "https://www.cycloneanaya.com/",
         "https://www.openstreetmap.org/way/556439902"
-      ]
+      ],
+      "photo": "places/cyclone-anaya-s-tex-mex-kitchen-houston.webp",
+      "photo_domain": "cycloneanaya.com",
+      "photo_width": 800,
+      "photo_height": 533
     },
     {
       "id": "cavalli-pizzeria-napoletana-mckinney",
@@ -1990,7 +2011,11 @@
       "sources": [
         "https://www.sammylous.com/",
         "https://www.openstreetmap.org/?mlat=32.9141836&mlon=-96.5233032"
-      ]
+      ],
+      "photo": "places/sammy-lou-s-home-cooking-and-bbq-rowlett.webp",
+      "photo_domain": "sammylous.com",
+      "photo_width": 640,
+      "photo_height": 481
     },
     {
       "id": "city-limits-sherman",
